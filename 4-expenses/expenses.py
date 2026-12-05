@@ -5,7 +5,7 @@ MENU_TEXT = (
     "4 - Показать средний расход\n"
     "5 - Удалить расход по номеру\n"
     "6 - Напечатать красивый отчет\n"
-    "7 - Выход\n"
+    "7 - Выход\n> "
 )
 EXPENSES_LIST = []
 
@@ -49,6 +49,18 @@ def delete_expense(expenses: list[float]):
         print("С таким номером расходов нет")
 
 
+def print_report(expenses: list[float]):
+    print("*" * 30)
+    print("ОТЧЕТ ПО РАСХОДАМ".center(30))
+    print("*" * 30)
+    print("Список расходов:".center(30))
+    show_all_expenses(expenses)
+    print("Итоги:".center(30))
+    print(f"{get_total(expenses)} - сумма расходов")
+    print(f"{get_average(expenses)} - среднее по расходам")
+    print("*" * 30)
+
+
 while True:
     menu_input = input(MENU_TEXT).strip()
     match menu_input:
@@ -63,7 +75,7 @@ while True:
         case "5":
             delete_expense(EXPENSES_LIST)
         case "6":
-            print("Красивый отчет")
+            print_report(EXPENSES_LIST)
         case "7":
             print("Всего доброго!")
             break
